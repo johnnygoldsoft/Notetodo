@@ -1,70 +1,34 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:path/path.dart';
+
+import '../core/database/app_database.dart';
 import '../models/note.dart';
 import '../models/todo.dart';
 
+/// Ancien point d'accès conservé temporairement pendant la migration vers
+/// l'architecture par fonctionnalités.
+@Deprecated('Utiliser les repositories des fonctionnalités notes/todos.')
 class DatabaseHelper {
   static final DatabaseHelper _instance = DatabaseHelper._internal();
 
   factory DatabaseHelper() => _instance;
 
-  static Database? _database;
+  final AppDatabase _appDatabase = AppDatabase();
 
   DatabaseHelper._internal();
 
-  Future<Database> get database async {
-    if (_database != null) return _database!;
-    _database = await _initDatabase();
-    return _database!;
-  }
+  Future<Database> get database => _appDatabase.database;
 
-  Future<Database> _initDatabase() async {
-    final path = join(await getDatabasesPath(), 'todo_database.db');
-    return openDatabase(
-      path,
-      version: 1,
-      onCreate: (db, version) async {
-        await db.execute(
-          '''
-          CREATE TABLE todos(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            title TEXT,
-            description TEXT,
-            reminder TEXT
-          )
-          ''',
-        );
-
-        await db.execute(
-          '''
-        CREATE TABLE notes(
-          id INTEGER PRIMARY KEY AUTOINCREMENT,
-          title TEXT NOT NULL,
-          content TEXT NOT NULL,
-          createdAt TEXT NOT NULL
-        )
-        ''',
-        );
-      },
-    );
-  }
-
-
-
-  // methode pour les tache
-
+  // Méthodes pour les tâches
   Future<int> insertTodo(Todo todo) async {
     final db = await database;
-    return await db.insert('todos', todo.toMap());
+    final values = todo.toMap()..remove('id');
+    return db.insert('todos', values);
   }
 
   Future<List<Todo>> getTodos() async {
     final db = await database;
     final maps = await db.query('todos');
-    return List.generate(
-      maps.length,
-          (i) => Todo.fromMap(maps[i]),
-    );
+    return List.generate(maps.length, (i) => Todo.fromMap(maps[i]));
   }
 
   Future<void> deleteTodo(int id) async {
@@ -75,7 +39,8 @@ class DatabaseHelper {
   // Méthodes pour les notes
   Future<int> insertNote(Note note) async {
     final db = await database;
-    return await db.insert('notes', note.toMap());
+    final values = note.toMap()..remove('id');
+    return db.insert('notes', values);
   }
 
   Future<List<Note>> getNotes() async {
@@ -86,7 +51,7 @@ class DatabaseHelper {
 
   Future<int> updateNote(Note note) async {
     final db = await database;
-    return await db.update(
+    return db.update(
       'notes',
       note.toMap(),
       where: 'id = ?',
@@ -96,12 +61,6 @@ class DatabaseHelper {
 
   Future<int> deleteNote(int id) async {
     final db = await database;
-    return await db.delete(
-      'notes',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    return db.delete('notes', where: 'id = ?', whereArgs: [id]);
   }
-
-
 }

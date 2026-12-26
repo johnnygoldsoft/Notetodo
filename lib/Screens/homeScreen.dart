@@ -1,12 +1,8 @@
 import 'package:NoteToDo/Screens/creditScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:NoteToDo/Screens/notesListScreen.dart';
 import 'package:NoteToDo/Screens/todoListScreen.dart';
-import '../services/databaseHelper.dart';
-import '../models/todo.dart';
-import 'addToDoScreen.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
