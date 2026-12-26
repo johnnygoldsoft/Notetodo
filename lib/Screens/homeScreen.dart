@@ -4,7 +4,8 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import '../features/notes/presentation/screens/note_editor_screen.dart';
 import '../features/notes/presentation/screens/notes_screen.dart';
-import 'todoListScreen.dart';
+import '../features/todos/presentation/screens/todo_editor_screen.dart';
+import '../features/todos/presentation/screens/todos_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -18,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
     initialization();
   }
 
-  void initialization() async {
+  Future<void> initialization() async {
     await Future<void>.delayed(const Duration(seconds: 1));
     FlutterNativeSplash.remove();
   }
@@ -27,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Widget> _pages = [
     const NotesScreen(),
-    const Todolistscreen(),
+    const TodosScreen(),
   ];
 
   @override
@@ -78,20 +79,20 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      floatingActionButton: _currentIndex == 0
-          ? FloatingActionButton(
-              tooltip: 'Nouvelle note',
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (context) => const NoteEditorScreen(),
-                  ),
-                );
-              },
-              child: const Icon(Icons.add),
-            )
-          : null,
+      floatingActionButton: FloatingActionButton(
+        tooltip: _currentIndex == 0 ? 'Nouvelle note' : 'Nouvelle tâche',
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (context) => _currentIndex == 0
+                  ? const NoteEditorScreen()
+                  : const TodoEditorScreen(),
+            ),
+          );
+        },
+        child: const Icon(Icons.add),
+      ),
     );
   }
 }
