@@ -65,7 +65,7 @@ class LocalReminderScheduler implements ReminderScheduler {
     );
 
     await _plugin.initialize(
-      settings,
+      settings: settings,
       onDidReceiveNotificationResponse: (response) {
         debugPrint('Notification sélectionnée : ${response.payload}');
       },
@@ -141,18 +141,16 @@ class LocalReminderScheduler implements ReminderScheduler {
         );
       }
 
-      final timeZoneName = await FlutterTimezone.getLocalTimezone();
-      final location = tz.getLocation(timeZoneName);
+      final timeZone = await FlutterTimezone.getLocalTimezone();
+      final location = tz.getLocation(timeZone.identifier);
       final scheduledTz = tz.TZDateTime.from(scheduledTime, location);
 
       await _plugin.zonedSchedule(
-        id,
-        title,
-        body,
-        scheduledTz,
-        _notificationDetails,
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduledTz,
+        notificationDetails: _notificationDetails,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         payload: 'todo_$id',
       );
@@ -170,7 +168,7 @@ class LocalReminderScheduler implements ReminderScheduler {
   @override
   Future<void> cancelReminder(int id) async {
     if (!_isSupported) return;
-    await _plugin.cancel(id);
+    await _plugin.cancel(id: id);
   }
 
   @override

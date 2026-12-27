@@ -87,7 +87,8 @@ Le domaine ne dépend d'aucun plugin Flutter (SQLite, notifications).
 
 ## 🚀 Installation et lancement
 
-Prérequis : Flutter stable installé, un appareil/émulateur Android ou iOS.
+Prérequis : Flutter stable installé (JDK 17+ et Android SDK 37 pour les builds
+Android), un appareil/émulateur Android ou iOS.
 
 ```bash
 git clone https://github.com/johnnygoldsoft/Notetodo.git
