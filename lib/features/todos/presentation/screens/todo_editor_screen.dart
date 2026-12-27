@@ -160,7 +160,6 @@ class _TodoEditorScreenState extends ConsumerState<TodoEditorScreen> {
                         textCapitalization: TextCapitalization.sentences,
                         decoration: const InputDecoration(
                           labelText: 'Titre',
-                          border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -171,7 +170,6 @@ class _TodoEditorScreenState extends ConsumerState<TodoEditorScreen> {
                         textCapitalization: TextCapitalization.sentences,
                         decoration: const InputDecoration(
                           labelText: 'Description (facultatif)',
-                          border: OutlineInputBorder(),
                         ),
                       ),
                       const SizedBox(height: 20),
